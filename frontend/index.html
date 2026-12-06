@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Interview Assistant</title>
+    <title>AI Interview — VoxPrep</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -21,31 +21,196 @@
         }
     </script>
     <style>
+        :root {
+            --bg-base: #070617;
+            --bg-panel: rgba(18, 16, 48, 0.58);
+            --accent-1: #7c3aed;
+            --accent-2: #3b82f6;
+            --accent-3: #ec4899;
+        }
+
+        body.theme-light {
+            --bg-base: #f3f1ff;
+            --bg-panel: rgba(255, 255, 255, 0.84);
+            --accent-1: #7c3aed;
+            --accent-2: #3b82f6;
+            --accent-3: #ec4899;
+            color: #0f172a;
+            background-image:
+                radial-gradient(ellipse 75% 55% at 72% 18%, rgba(167, 139, 250, 0.30), transparent 65%),
+                radial-gradient(ellipse 60% 50% at 22% 82%, rgba(96, 165, 250, 0.25), transparent 65%),
+                radial-gradient(ellipse 45% 40% at 88% 80%, rgba(244, 114, 182, 0.18), transparent 65%);
+        }
+
+        body.theme-light .stars-overlay {
+            opacity: 0;
+        }
+
+        body.theme-light .sidebar-glass {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(243, 240, 255, 0.96) 100%);
+            border-color: rgba(124, 58, 237, 0.18);
+        }
+
+        body.theme-light .glass-card {
+            background: var(--bg-panel);
+            border-color: rgba(124, 58, 237, 0.18);
+            box-shadow: 0 8px 24px -12px rgba(79, 70, 229, 0.18);
+        }
+
+        body.theme-light .topic-card {
+            background: rgba(255, 255, 255, 0.88) !important;
+        }
+
+        body.theme-light .bg-white\/5,
+        body.theme-light .bg-white\/10 {
+            background-color: rgba(99, 102, 241, 0.08);
+        }
+
+        body.theme-light .text-white {
+            color: #0f172a;
+        }
+
+        body.theme-light .text-slate-200,
+        body.theme-light .text-slate-300,
+        body.theme-light .text-indigo-100,
+        body.theme-light .text-indigo-200,
+        body.theme-light .text-indigo-300,
+        body.theme-light .text-indigo-200\/80,
+        body.theme-light .text-indigo-300\/80,
+        body.theme-light .text-indigo-300\/60,
+        body.theme-light .text-violet-200\/80,
+        body.theme-light .text-emerald-200\/80,
+        body.theme-light .text-blue-200\/80,
+        body.theme-light .text-amber-200\/80,
+        body.theme-light .text-cyan-200\/80 {
+            color: #475569;
+        }
+
+        body.theme-light .btn-primary-glow,
+        body.theme-light .btn-primary-glow *,
+        body.theme-light .nav-item.active,
+        body.theme-light .nav-item.active *,
+        body.theme-light #subjectBadge,
+        body.theme-light #profileAvatar,
+        body.theme-light #recordBtn.bg-red-500,
+        body.theme-light #recordBtn.bg-red-500 *,
+        body.theme-light .bg-gradient-to-br.from-violet-500 .text-white,
+        body.theme-light .bg-gradient-to-br.from-emerald-400 .text-white,
+        body.theme-light .bg-gradient-to-br.from-amber-400 .text-white {
+            color: #ffffff;
+        }
+
+        body.theme-light #speakingBubble {
+            background: rgba(238, 242, 255, 0.92);
+        }
+
+        body.theme-light #notificationsPanel,
+        body.theme-light #progressModal > div,
+        body.theme-light #settingsModal > div,
+        body.theme-light #helpModal > div {
+            background: rgba(255, 255, 255, 0.96);
+        }
+
         body {
             font-family: 'Inter', sans-serif;
+            background-color: var(--bg-base);
+            background-image:
+                radial-gradient(ellipse 75% 55% at 72% 18%, rgba(124, 58, 237, 0.28), transparent 65%),
+                radial-gradient(ellipse 60% 50% at 22% 82%, rgba(37, 99, 235, 0.22), transparent 65%),
+                radial-gradient(ellipse 45% 40% at 88% 80%, rgba(236, 72, 153, 0.16), transparent 65%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        .subject-btn.active {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-color: #667eea;
-            box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+        .stars-overlay {
+            background-image:
+                radial-gradient(1.5px 1.5px at 15% 22%, rgba(255, 255, 255, 0.55), transparent),
+                radial-gradient(1px 1px at 38% 12%, rgba(255, 255, 255, 0.45), transparent),
+                radial-gradient(1.5px 1.5px at 58% 34%, rgba(167, 139, 250, 0.6), transparent),
+                radial-gradient(1px 1px at 78% 15%, rgba(255, 255, 255, 0.5), transparent),
+                radial-gradient(1.5px 1.5px at 90% 42%, rgba(96, 165, 250, 0.55), transparent),
+                radial-gradient(1px 1px at 66% 62%, rgba(255, 255, 255, 0.4), transparent),
+                radial-gradient(1.5px 1.5px at 26% 70%, rgba(244, 114, 182, 0.45), transparent),
+                radial-gradient(1px 1px at 45% 88%, rgba(255, 255, 255, 0.4), transparent);
+            pointer-events: none;
         }
 
-        .subject-btn:hover:not(.active) {
-            transform: translateX(4px);
+        .sidebar-glass {
+            background: linear-gradient(180deg, rgba(16, 14, 44, 0.88) 0%, rgba(9, 8, 28, 0.94) 100%);
+            backdrop-filter: blur(18px);
+        }
+
+        .glass-card {
+            background: var(--bg-panel);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(167, 139, 250, 0.18);
+        }
+
+        .glass-card-hover {
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .glass-card-hover:hover {
+            transform: translateY(-3px);
+            border-color: rgba(167, 139, 250, 0.48);
+            box-shadow: 0 12px 30px -10px rgba(124, 58, 237, 0.42);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, #6d28d9 0%, #7c3aed 55%, #4f46e5 100%);
+            border-color: rgba(196, 181, 253, 0.45);
+            box-shadow: 0 6px 22px rgba(124, 58, 237, 0.45);
+            color: #ffffff;
+        }
+
+        .nav-item:hover:not(.active) {
+            background: rgba(139, 92, 246, 0.14);
+            border-color: rgba(139, 92, 246, 0.3);
+            transform: translateX(3px);
+        }
+
+        .hero-gradient-text {
+            background: linear-gradient(90deg, #c084fc 0%, #818cf8 48%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn-primary-glow {
+            background: linear-gradient(90deg, #9333ea 0%, #6366f1 55%, #3b82f6 100%);
+            box-shadow: 0 8px 26px rgba(124, 58, 237, 0.48);
+        }
+
+        .btn-primary-glow:hover:not(:disabled) {
+            box-shadow: 0 10px 32px rgba(99, 102, 241, 0.65);
+            transform: translateY(-1px);
         }
 
         .recording-active {
-            animation: pulse 1.5s infinite;
+            animation: pulse-ring 1.5s infinite;
         }
 
-        @keyframes pulse {
+        @keyframes pulse-ring {
             0%, 100% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5);
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6);
             }
             70% {
-                box-shadow: 0 0 0 20px rgba(239, 68, 68, 0);
+                box-shadow: 0 0 0 22px rgba(239, 68, 68, 0);
             }
+        }
+
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .float-slow {
+            animation: float-slow 4.5s ease-in-out infinite;
+        }
+
+        .float-delayed {
+            animation: float-slow 5.2s ease-in-out 0.9s infinite;
         }
 
         .hidden {
@@ -57,251 +222,687 @@
             cursor: not-allowed;
         }
 
-        .gradient-text {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
         }
-
-        .gradient-heading {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 13, 38, 0.4);
         }
-
-        .glow-border {
-            box-shadow: 0 0 30px rgba(102, 126, 234, 0.2);
-        }
-
-        .sidebar-gradient {
-            background: linear-gradient(180deg, #0a0a0a 0%, #000000 100%);
+        ::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.35);
+            border-radius: 9999px;
         }
     </style>
 </head>
 
-<body class="bg-black min-h-screen text-white font-inter">
+<body class="min-h-screen text-white font-inter relative">
+    <!-- Ambient Stars Layer -->
+    <div class="fixed inset-0 stars-overlay z-0"></div>
 
-    <div class="min-h-screen flex flex-col lg:flex-row">
+    <div class="relative z-10 min-h-screen flex flex-col lg:flex-row">
 
-        <!-- Sidebar - 1/5 width on large screens -->
-        <aside class="w-full lg:w-1/5 sidebar-gradient border-b lg:border-b-0 lg:border-r border-zinc-800/50 p-4 lg:p-6 flex flex-col">
-            
-            <!-- Logo -->
-            <div class="flex items-center gap-3 mb-8">
-                <div class="w-12 h-12 bg-gradient-to-br from-[#667eea] to-[#764ba2] rounded-xl flex items-center justify-center shadow-lg shadow-purple-500/30">
+        <!-- Sidebar -->
+        <aside class="w-full lg:w-64 xl:w-72 sidebar-glass border-b lg:border-b-0 lg:border-r border-indigo-500/20 p-4 lg:p-5 flex flex-col shrink-0">
+
+            <!-- Brand Header -->
+            <div class="flex items-center gap-3 mb-6 px-1">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-violet-500 via-indigo-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-violet-500/40 ring-1 ring-white/20">
                     <i class="fas fa-robot text-white text-xl"></i>
                 </div>
-                <span class="font-space font-bold text-2xl tracking-tight gradient-heading">AI Interview</span>
+                <div>
+                    <span class="font-space font-bold text-xl tracking-tight text-white block leading-tight">AI Interview</span>
+                    <span class="text-[11px] text-indigo-300/80 tracking-wide">Practice • Improve • Excel</span>
+                </div>
             </div>
 
-            <!-- Topic Label -->
-            <h3 class="text-gray-400 text-xs font-semibold uppercase tracking-widest mb-3">Select Topic</h3>
-
-            <!-- Subject Buttons -->
-            <div class="flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-x-visible pb-2 lg:pb-0">
-                <button class="subject-btn flex items-center gap-3 bg-zinc-900/30 hover:bg-zinc-800/50 border border-zinc-700/50 hover:border-zinc-500 rounded-xl p-3 transition-all duration-300 text-left whitespace-nowrap flex-shrink-0" data-subject="Self Introduction">
-                    <div class="w-9 h-9 bg-blue-500/20 rounded-lg flex items-center justify-center">
-                        <i class="fas fa-user text-blue-400"></i>
-                    </div>
-                    <span class="font-medium text-sm text-white">Self Introduction</span>
+            <!-- Primary Navigation -->
+            <nav class="flex flex-row lg:flex-col gap-1.5 overflow-x-auto lg:overflow-x-visible pb-2 lg:pb-0">
+                <!-- Home Button -->
+                <button id="homeNavBtn" class="nav-item active flex items-center gap-3 border border-transparent rounded-xl px-3.5 py-2.5 transition-all duration-200 text-left whitespace-nowrap shrink-0">
+                    <span class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center">
+                        <i class="fas fa-home text-sm text-white"></i>
+                    </span>
+                    <span class="font-medium text-sm">Home</span>
                 </button>
 
-                <button class="subject-btn flex items-center gap-3 bg-zinc-900/30 hover:bg-zinc-800/50 border border-zinc-700/50 hover:border-zinc-500 rounded-xl p-3 transition-all duration-300 text-left whitespace-nowrap flex-shrink-0" data-subject="Generative AI">
-                    <div class="w-9 h-9 bg-purple-500/20 rounded-lg flex items-center justify-center">
-                        <i class="fas fa-brain text-purple-400"></i>
-                    </div>
-                    <span class="font-medium text-sm text-white">Generative AI</span>
+                <div class="hidden lg:block pt-3 pb-1 px-2">
+                    <span class="text-[11px] font-semibold uppercase tracking-widest text-indigo-300/60">Topics</span>
+                </div>
+
+                <!-- Subject Buttons -->
+                <button class="nav-item subject-btn flex items-center gap-3 border border-transparent rounded-xl px-3.5 py-2.5 transition-all duration-200 text-left text-slate-300 whitespace-nowrap shrink-0" data-subject="Self Introduction">
+                    <span class="w-8 h-8 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-user text-sm text-purple-300"></i>
+                    </span>
+                    <span class="font-medium text-sm">Self Introduction</span>
                 </button>
 
-                <button class="subject-btn flex items-center gap-3 bg-zinc-900/30 hover:bg-zinc-800/50 border border-zinc-700/50 hover:border-zinc-500 rounded-xl p-3 transition-all duration-300 text-left whitespace-nowrap flex-shrink-0" data-subject="Python">
-                    <div class="w-9 h-9 bg-yellow-500/20 rounded-lg flex items-center justify-center">
-                        <i class="fab fa-python text-yellow-400"></i>
-                    </div>
-                    <span class="font-medium text-sm text-white">Python</span>
+                <button class="nav-item subject-btn flex items-center gap-3 border border-transparent rounded-xl px-3.5 py-2.5 transition-all duration-200 text-left text-slate-300 whitespace-nowrap shrink-0" data-subject="Generative AI">
+                    <span class="w-8 h-8 bg-emerald-500/20 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-brain text-sm text-emerald-300"></i>
+                    </span>
+                    <span class="font-medium text-sm">Generative AI</span>
                 </button>
 
-                <button class="subject-btn flex items-center gap-3 bg-zinc-900/30 hover:bg-zinc-800/50 border border-zinc-700/50 hover:border-zinc-500 rounded-xl p-3 transition-all duration-300 text-left whitespace-nowrap flex-shrink-0" data-subject="English">
-                    <div class="w-9 h-9 bg-green-500/20 rounded-lg flex items-center justify-center">
-                        <i class="fas fa-language text-green-400"></i>
-                    </div>
-                    <span class="font-medium text-sm text-white">English</span>
+                <button class="nav-item subject-btn flex items-center gap-3 border border-transparent rounded-xl px-3.5 py-2.5 transition-all duration-200 text-left text-slate-300 whitespace-nowrap shrink-0" data-subject="Python">
+                    <span class="w-8 h-8 bg-yellow-500/20 rounded-lg flex items-center justify-center">
+                        <i class="fab fa-python text-sm text-yellow-300"></i>
+                    </span>
+                    <span class="font-medium text-sm">Python</span>
                 </button>
 
-                <button class="subject-btn flex items-center gap-3 bg-zinc-900/30 hover:bg-zinc-800/50 border border-zinc-700/50 hover:border-zinc-500 rounded-xl p-3 transition-all duration-300 text-left whitespace-nowrap flex-shrink-0" data-subject="HTML">
-                    <div class="w-9 h-9 bg-orange-500/20 rounded-lg flex items-center justify-center">
-                        <i class="fab fa-html5 text-orange-400"></i>
-                    </div>
-                    <span class="font-medium text-sm text-white">HTML</span>
+                <button class="nav-item subject-btn flex items-center gap-3 border border-transparent rounded-xl px-3.5 py-2.5 transition-all duration-200 text-left text-slate-300 whitespace-nowrap shrink-0" data-subject="English">
+                    <span class="w-8 h-8 bg-amber-500/20 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-language text-sm text-amber-300"></i>
+                    </span>
+                    <span class="font-medium text-sm">English</span>
                 </button>
 
-                <button class="subject-btn flex items-center gap-3 bg-zinc-900/30 hover:bg-zinc-800/50 border border-zinc-700/50 hover:border-zinc-500 rounded-xl p-3 transition-all duration-300 text-left whitespace-nowrap flex-shrink-0" data-subject="CSS">
-                    <div class="w-9 h-9 bg-blue-500/20 rounded-lg flex items-center justify-center">
-                        <i class="fab fa-css3-alt text-blue-400"></i>
-                    </div>
-                    <span class="font-medium text-sm text-white">CSS</span>
+                <button class="nav-item subject-btn flex items-center gap-3 border border-transparent rounded-xl px-3.5 py-2.5 transition-all duration-200 text-left text-slate-300 whitespace-nowrap shrink-0" data-subject="HTML">
+                    <span class="w-8 h-8 bg-orange-500/20 rounded-lg flex items-center justify-center">
+                        <i class="fab fa-html5 text-sm text-orange-400"></i>
+                    </span>
+                    <span class="font-medium text-sm">HTML</span>
                 </button>
-            </div>
 
-            <!-- Footer -->
-            <div class="mt-auto pt-6 hidden lg:block">
-                <p class="text-zinc-500 text-xs">Powered by AI</p>
+                <button class="nav-item subject-btn flex items-center gap-3 border border-transparent rounded-xl px-3.5 py-2.5 transition-all duration-200 text-left text-slate-300 whitespace-nowrap shrink-0" data-subject="CSS">
+                    <span class="w-8 h-8 bg-sky-500/20 rounded-lg flex items-center justify-center">
+                        <i class="fab fa-css3-alt text-sm text-sky-400"></i>
+                    </span>
+                    <span class="font-medium text-sm">CSS</span>
+                </button>
+            </nav>
+
+            <!-- Sidebar Bottom Utilities -->
+            <div class="hidden lg:flex flex-col gap-1.5 mt-auto pt-4 border-t border-indigo-500/15">
+                <button id="settingsNavBtn" class="nav-item flex items-center gap-3 border border-transparent rounded-xl px-3.5 py-2 transition-all duration-200 text-left text-slate-300">
+                    <span class="w-8 h-8 bg-white/5 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-cog text-sm text-indigo-300"></i>
+                    </span>
+                    <span class="font-medium text-sm">Settings</span>
+                </button>
+
+                <button id="helpNavBtn" class="nav-item flex items-center gap-3 border border-transparent rounded-xl px-3.5 py-2 transition-all duration-200 text-left text-slate-300">
+                    <span class="w-8 h-8 bg-white/5 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-question-circle text-sm text-indigo-300"></i>
+                    </span>
+                    <span class="font-medium text-sm">Help &amp; Support</span>
+                </button>
+
+                <!-- User Profile Card -->
+                <button id="profileCardBtn" class="mt-2 flex items-center gap-3 p-2.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-indigo-400/20 transition-all text-left">
+                    <div id="profileAvatar" class="w-9 h-9 rounded-full bg-gradient-to-br from-violet-500 to-cyan-400 flex items-center justify-center font-bold text-sm text-white shadow-md">B</div>
+                    <div class="min-w-0">
+                        <p id="profileName" class="text-sm font-semibold text-white truncate">Bhagathkumar</p>
+                        <p id="profileTagline" class="text-[11px] text-indigo-300/80 truncate">Ready to learn 🚀</p>
+                    </div>
+                </button>
             </div>
         </aside>
 
-        <!-- Main Content - 4/5 width on large screens -->
-        <main class="flex-1 lg:w-4/5 flex flex-col bg-black">
-            
-            <!-- Header - Centered -->
-            <header class="px-4 lg:px-8 py-6 lg:py-8 border-b border-zinc-800/50">
-                <div class="text-center max-w-3xl mx-auto">
-                    <h1 class="font-space font-bold text-3xl lg:text-5xl xl:text-6xl tracking-tight mb-3">
-                        <span class="gradient-text">Master Your Interview</span>
-                    </h1>
-                    <p class="text-gray-300 text-base lg:text-lg font-light">Ace Your Technical Interviews with AI-Powered Practice and Feedback</p>
-                </div>
-            </header>
+        <!-- Main Workspace -->
+        <main class="flex-1 flex flex-col min-w-0 relative">
 
-            <!-- Content Area -->
-            <div class="flex-1 p-4 lg:p-8 overflow-y-auto">
-
-                <!-- Welcome Screen -->
-                <div id="welcomeState" class="h-full flex flex-col items-center justify-center text-center py-8">
-                    <div class="w-28 h-28 lg:w-36 lg:h-36 bg-gradient-to-br from-zinc-800/50 to-zinc-900/50 rounded-full flex items-center justify-center mb-6 border border-zinc-700/30 glow-border">
-                        <i class="fas fa-microphone text-4xl lg:text-5xl text-zinc-400"></i>
-                    </div>
-                    <h2 class="font-space text-2xl lg:text-3xl font-bold gradient-heading mb-3">Ready to Practice?</h2>
-                    <p class="text-gray-400 text-base lg:text-lg">Select a topic from the sidebar to begin</p>
+            <!-- Top Bar Controls -->
+            <div class="flex items-center justify-between px-5 lg:px-8 pt-4 pb-2 relative z-20">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card text-xs font-medium text-indigo-200">
+                    <i class="fas fa-star text-amber-400 text-[11px]"></i>
+                    <span>Your AI Interview Partner</span>
                 </div>
 
-                <!-- Interview Screen -->
-                <div id="interviewState" class="hidden">
-                    
-                    <!-- Subject Badge and Question Counter -->
-                    <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
-                        <div class="flex items-center gap-3">
-                            <span id="subjectBadge" class="bg-gradient-to-r from-[#667eea] to-[#764ba2] text-white px-5 py-2 rounded-full font-semibold shadow-lg">Python</span>
-                            <i id="subjectIcon" class="fab fa-python text-2xl text-yellow-400"></i>
+                <div class="flex items-center gap-2.5 relative">
+                    <button id="mobileSettingsBtn" title="Settings" class="lg:hidden w-9 h-9 rounded-full glass-card flex items-center justify-center text-indigo-200 hover:text-white hover:border-indigo-400/50 transition">
+                        <i class="fas fa-cog text-sm"></i>
+                    </button>
+                    <button id="themeToggleBtn" title="Switch Theme" class="w-9 h-9 rounded-full glass-card flex items-center justify-center text-indigo-200 hover:text-white hover:border-indigo-400/50 transition">
+                        <i id="themeIcon" class="fas fa-moon text-sm"></i>
+                    </button>
+                    <button id="notificationBtn" title="Notifications" class="relative w-9 h-9 rounded-full glass-card flex items-center justify-center text-indigo-200 hover:text-white hover:border-indigo-400/50 transition">
+                        <i class="fas fa-bell text-sm"></i>
+                        <span id="notifDot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-pink-500"></span>
+                    </button>
+
+                    <!-- Notifications Dropdown -->
+                    <div id="notificationsPanel" class="hidden absolute right-0 top-11 w-72 sm:w-80 glass-card rounded-2xl p-4 shadow-2xl border border-indigo-400/30 z-40">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="font-space font-semibold text-sm text-white">Notifications</h4>
+                            <button id="closeNotifBtn" class="text-xs text-indigo-300 hover:text-white">Close</button>
                         </div>
-                        <span class="text-gray-300 text-base font-medium">Question <span id="questionNum" class="text-white font-bold text-lg">1</span>/5</span>
-                    </div>
-
-                    <!-- Profile Image - Larger size -->
-                    <div class="flex flex-col items-center mb-6">
-                        <div class="w-44 h-44 lg:w-56 lg:h-56 xl:w-64 xl:h-64 rounded-full overflow-hidden border-4 border-zinc-700/50 mb-4 shadow-2xl">
-                            <img src="https://www.whiteroomstudio.com.sg/wordpress/wp-content/uploads/2021/10/professional-headshot-photography-linkedin-singapore-5.jpeg" alt="Natalie" class="w-full h-full object-cover">
-                        </div>
-                        <p class="text-gray-300 text-lg lg:text-xl font-medium">Natalie</p>
-                    </div>
-
-                    <!-- Speaking Bubble -->
-                    <div class="max-w-2xl mx-auto mb-6">
-                        <div id="speakingBubble" class="hidden flex justify-center items-center gap-3 p-5 bg-zinc-900/50 rounded-2xl border border-zinc-800/50">
-                            <div class="flex gap-2">
-                                <div class="w-3 h-3 bg-[#667eea] rounded-full animate-bounce" style="animation-delay: 0s;"></div>
-                                <div class="w-3 h-3 bg-[#764ba2] rounded-full animate-bounce" style="animation-delay: 0.2s;"></div>
-                                <div class="w-3 h-3 bg-[#f093fb] rounded-full animate-bounce" style="animation-delay: 0.4s;"></div>
-                            </div>
-                            <span class="text-gray-200 ml-2 font-medium">Natalie is speaking...</span>
-                        </div>
-                    </div>
-
-                    <!-- Recording Controls -->
-                    <div class="flex flex-col items-center gap-4 mb-6">
-                        <!-- Start Interview Button / Record Button -->
-                        <button id="startInterviewBtn" class="bg-gradient-to-r from-[#667eea] to-[#764ba2] text-white px-8 py-3 rounded-full font-bold text-base hover:shadow-lg hover:shadow-purple-500/30 transition-all duration-300">
-                            Start Interview
-                        </button>
-                        
-                        <button id="recordBtn" disabled class="hidden w-20 h-20 lg:w-24 lg:h-24 rounded-full bg-zinc-800/80 text-gray-300 flex items-center justify-center transition-all duration-300 border-2 border-zinc-700/50 hover:border-zinc-500">
-                            <i id="micIcon" class="fas fa-microphone text-2xl lg:text-3xl"></i>
-                            <i id="stopIcon" class="fas fa-stop text-2xl lg:text-3xl hidden"></i>
-                        </button>
-                        <p id="recordingStatus" class="text-gray-400 text-base">Click Start Interview to begin</p>
-
-                        <button id="submitBtn" disabled class="hidden bg-gradient-to-r from-[#667eea] to-[#764ba2] text-white px-8 py-3 rounded-full font-bold text-base hover:shadow-lg hover:shadow-purple-500/30 transition-all duration-300">
-                            Submit Answer
-                        </button>
-                    </div>
-
-                    <!-- End Interview Button -->
-                    <div class="text-center">
-                        <button id="endInterviewBtn" disabled class="border-2 border-zinc-700 text-gray-300 px-6 py-2.5 rounded-xl transition-all duration-300 hover:border-red-500/50 hover:text-red-400 font-medium text-sm">
-                            End Interview
-                        </button>
-                    </div>
-
-                    <!-- Feedback Section -->
-                    <div id="feedbackSection" class="hidden mt-10 pt-6 border-t border-zinc-800/50">
-                        
-                        <!-- Get Feedback Button -->
-                        <div id="getFeedbackArea" class="text-center mb-6">
-                            <p class="text-gray-300 mb-4 text-base">Interview completed!</p>
-                            <button id="getFeedbackBtn" class="bg-gradient-to-r from-[#667eea] via-[#764ba2] to-[#f093fb] text-white px-8 py-3 rounded-full font-bold text-base hover:opacity-90 transition-all duration-300 shadow-lg shadow-purple-500/30">
-                                Get Feedback
-                            </button>
-                        </div>
-
-                        <!-- Feedback Content -->
-                        <div id="feedbackContent" class="hidden max-w-xl mx-auto">
-                            
-                            <!-- Feedback Header -->
-                            <div class="flex flex-col sm:flex-row justify-between items-start gap-6 mb-6">
-                                <div>
-                                    <p class="text-gray-400 text-xs mb-1 uppercase tracking-wider">Detailed Feedback</p>
-                                    <h3 id="feedbackSubject" class="font-space text-2xl font-bold gradient-heading">Subject</h3>
-                                </div>
-                                <div class="text-center">
-                                    <div class="relative w-24 h-24">
-                                        <svg class="w-24 h-24 transform -rotate-90">
-                                            <circle cx="48" cy="48" r="40" stroke="#27272a" stroke-width="5" fill="none" />
-                                            <circle id="scoreCircle" cx="48" cy="48" r="40" stroke="url(#scoreGradient)" stroke-width="5" fill="none" stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round" class="transition-all duration-1000" />
-                                            <defs>
-                                                <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                                                    <stop offset="0%" stop-color="#667eea" />
-                                                    <stop offset="100%" stop-color="#764ba2" />
-                                                </linearGradient>
-                                            </defs>
-                                        </svg>
-                                        <div class="absolute inset-0 flex flex-col items-center justify-center">
-                                            <span id="scoreValue" class="text-2xl font-bold text-white">0</span>
-                                            <span class="text-xs text-gray-400">/5</span>
-                                        </div>
-                                    </div>
-                                    <p class="text-xs text-gray-400 mt-1">Score</p>
-                                </div>
-                            </div>
-
-                            <!-- Feedback Cards -->
-                            <div class="space-y-4">
-                                <div class="bg-zinc-900/30 rounded-xl p-5 border border-zinc-800/50">
-                                    <h4 class="text-lg font-bold mb-2 flex items-center gap-2 gradient-heading">
-                                        <i class="fas fa-star text-yellow-400"></i>
-                                        Feedback
-                                    </h4>
-                                    <p id="feedbackText" class="text-gray-200 leading-relaxed text-sm"></p>
-                                </div>
-                                <div class="bg-zinc-900/30 rounded-xl p-5 border border-zinc-800/50">
-                                    <h4 class="text-lg font-bold mb-2 flex items-center gap-2 gradient-heading">
-                                        <i class="fas fa-chart-line text-cyan-400"></i>
-                                        Areas of Improvement
-                                    </h4>
-                                    <p id="improvementText" class="text-gray-200 leading-relaxed text-sm"></p>
-                                </div>
-                            </div>
-
-                            <!-- New Interview Button - Smaller width -->
-                            <div class="text-center mt-8">
-                                <button id="newInterviewBtn" class="bg-gradient-to-r from-[#667eea] to-[#764ba2] text-white px-10 py-3 rounded-xl font-bold text-base hover:shadow-lg hover:shadow-purple-500/30 transition-all duration-300">
-                                    Start New Interview
-                                </button>
-                            </div>
-                        </div>
+                        <div id="notificationsList" class="space-y-2 text-xs text-slate-300"></div>
                     </div>
                 </div>
             </div>
+
+            <!-- Content Area -->
+            <div class="flex-1 px-5 lg:px-8 pb-8 overflow-y-auto">
+
+                <!-- HOME DASHBOARD (Welcome State) -->
+                <div id="welcomeState" class="max-w-7xl mx-auto space-y-6 pt-2">
+
+                    <!-- Hero Banner with Cosmic Wave + 3D Microphone -->
+                    <section class="relative rounded-3xl overflow-hidden glass-card p-6 lg:p-9 border border-indigo-400/20">
+                        <!-- Aurora Wave Background SVG -->
+                        <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-80" viewBox="0 0 1200 420" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.15" />
+                                    <stop offset="50%" stop-color="#a855f7" stop-opacity="0.45" />
+                                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.3" />
+                                </linearGradient>
+                                <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#2563eb" stop-opacity="0.08" />
+                                    <stop offset="60%" stop-color="#ec4899" stop-opacity="0.32" />
+                                    <stop offset="100%" stop-color="#6366f1" stop-opacity="0.25" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M0,300 C240,180 420,380 700,240 C920,130 1050,240 1200,170 L1200,420 L0,420 Z" fill="url(#waveGrad1)" />
+                            <path d="M0,350 C300,260 540,390 810,270 C990,190 1100,290 1200,240 L1200,420 L0,420 Z" fill="url(#waveGrad2)" />
+                        </svg>
+
+                        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <!-- Hero Left Copy -->
+                            <div class="lg:col-span-7 space-y-5">
+                                <h1 class="font-space font-bold text-4xl sm:text-5xl xl:text-6xl leading-tight tracking-tight">
+                                    Master Your<br>
+                                    <span class="hero-gradient-text">Interview</span>
+                                </h1>
+                                <p class="text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed">
+                                    Ace your technical interviews with AI-powered practice and instant feedback.
+                                </p>
+
+                                <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                                    <button id="heroStartBtn" class="btn-primary-glow text-white px-6 py-3 rounded-full font-semibold text-sm sm:text-base flex items-center gap-2.5 transition-all">
+                                        <i class="fas fa-play text-xs"></i>
+                                        <span>Start Interview</span>
+                                        <i class="fas fa-arrow-right text-xs"></i>
+                                    </button>
+                                    <button id="viewProgressBtn" class="glass-card hover:bg-white/10 text-white px-5 py-3 rounded-full font-medium text-sm sm:text-base flex items-center gap-2 transition-all border border-indigo-400/30">
+                                        <i class="fas fa-chart-bar text-indigo-300"></i>
+                                        <span>View Progress</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Hero Right: 3D-Style Glowing Microphone Illustration -->
+                            <div class="lg:col-span-5 flex justify-center">
+                                <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+                                    <!-- Ambient Glow -->
+                                    <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-purple-600/35 via-indigo-500/25 to-cyan-400/30 blur-2xl"></div>
+
+                                    <!-- Floating Code Badge -->
+                                    <div class="float-slow absolute top-5 left-2 z-20 glass-card rounded-xl px-3 py-2 border border-indigo-400/30 shadow-lg">
+                                        <span class="font-mono text-xs font-bold text-cyan-300">&lt;/&gt;</span>
+                                    </div>
+
+                                    <!-- Floating Chat Badge -->
+                                    <div class="float-delayed absolute top-8 right-1 z-20 glass-card rounded-xl px-3 py-2 border border-purple-400/30 shadow-lg">
+                                        <i class="fas fa-comment-dots text-purple-300 text-sm"></i>
+                                    </div>
+
+                                    <!-- Floating Chart Badge -->
+                                    <div class="float-slow absolute bottom-10 right-2 z-20 glass-card rounded-xl px-3 py-2 border border-sky-400/30 shadow-lg">
+                                        <i class="fas fa-chart-simple text-sky-300 text-sm"></i>
+                                    </div>
+
+                                    <!-- 3D Microphone Pedestal SVG -->
+                                    <svg viewBox="0 0 260 260" class="w-full h-full relative z-10 drop-shadow-[0_0_24px_rgba(124,58,237,0.55)]">
+                                        <defs>
+                                            <linearGradient id="micBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#e2e8f0" />
+                                                <stop offset="45%" stop-color="#818cf8" />
+                                                <stop offset="100%" stop-color="#1e1b4b" />
+                                            </linearGradient>
+                                            <linearGradient id="pedestalRing" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                <stop offset="0%" stop-color="#38bdf8" />
+                                                <stop offset="50%" stop-color="#a855f7" />
+                                                <stop offset="100%" stop-color="#ec4899" />
+                                            </linearGradient>
+                                        </defs>
+                                        <!-- Pedestal Discs -->
+                                        <ellipse cx="130" cy="218" rx="82" ry="20" fill="#0f0c29" stroke="url(#pedestalRing)" stroke-width="2.5" opacity="0.9" />
+                                        <ellipse cx="130" cy="208" rx="64" ry="15" fill="#1e1b4b" stroke="#60a5fa" stroke-width="2" />
+                                        <ellipse cx="130" cy="200" rx="44" ry="10" fill="#312e81" stroke="#c084fc" stroke-width="1.5" />
+                                        <!-- Stand Stem -->
+                                        <rect x="124" y="155" width="12" height="45" rx="5" fill="#312e81" stroke="#818cf8" stroke-width="1.5" />
+                                        <!-- Orbital Glow Ring -->
+                                        <ellipse cx="130" cy="118" rx="74" ry="22" transform="rotate(-18 130 118)" fill="none" stroke="url(#pedestalRing)" stroke-width="3" opacity="0.85" />
+                                        <!-- Mic Cradle -->
+                                        <path d="M88,112 C88,148 172,148 172,112" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" />
+                                        <!-- Mic Capsule -->
+                                        <rect x="100" y="42" width="60" height="90" rx="30" fill="url(#micBodyGrad)" stroke="#cbd5e1" stroke-width="2" />
+                                        <!-- Grille Lines -->
+                                        <line x1="108" y1="64" x2="152" y2="64" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+                                        <line x1="105" y1="76" x2="155" y2="76" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+                                        <line x1="105" y1="88" x2="155" y2="88" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+                                        <line x1="108" y1="100" x2="152" y2="100" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Real-Time Stat Cards -->
+                    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Interviews Completed -->
+                        <div class="glass-card rounded-2xl p-5 flex items-center justify-between border border-purple-500/25 bg-gradient-to-br from-purple-900/30 to-indigo-950/40">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-violet-500/30">
+                                    <i class="fas fa-play text-white"></i>
+                                </div>
+                                <div>
+                                    <p id="statCompleted" class="font-space text-2xl font-bold text-white">0</p>
+                                    <p class="text-xs text-slate-300">Interviews Completed</p>
+                                </div>
+                            </div>
+                            <svg class="w-16 h-9 text-violet-400/70" viewBox="0 0 80 40" fill="none">
+                                <path d="M4 32 L18 22 L30 28 L44 12 L58 20 L76 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+
+                        <!-- Average Score -->
+                        <div class="glass-card rounded-2xl p-5 flex items-center justify-between border border-emerald-500/25 bg-gradient-to-br from-emerald-950/35 to-teal-950/35">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/30">
+                                    <i class="fas fa-trophy text-white"></i>
+                                </div>
+                                <div>
+                                    <p id="statAvgScore" class="font-space text-2xl font-bold text-white">0%</p>
+                                    <p class="text-xs text-slate-300">Average Score</p>
+                                </div>
+                            </div>
+                            <svg class="w-16 h-9 text-emerald-400/80" viewBox="0 0 80 40" fill="none">
+                                <path d="M4 34 L22 25 L38 28 L56 14 L74 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M66 6 L74 6 L74 14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+
+                        <!-- Practice Time -->
+                        <div class="glass-card rounded-2xl p-5 flex items-center justify-between border border-amber-500/25 bg-gradient-to-br from-amber-950/30 to-orange-950/30">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/30">
+                                    <i class="fas fa-clock text-white"></i>
+                                </div>
+                                <div>
+                                    <p id="statPracticeTime" class="font-space text-2xl font-bold text-white">0m</p>
+                                    <p class="text-xs text-slate-300">Practice Time</p>
+                                </div>
+                            </div>
+                            <div class="w-11 h-11 rounded-full border-2 border-amber-400/20 flex items-center justify-center text-amber-300/40">
+                                <i class="far fa-clock text-xl"></i>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Choose a Topic -->
+                    <section id="topicsSection" class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-6 h-6 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                                    <i class="fas fa-th-large text-xs text-purple-300"></i>
+                                </span>
+                                <h2 class="font-space font-semibold text-lg text-white">Choose a Topic</h2>
+                            </div>
+                            <button id="exploreAllBtn" class="text-xs font-medium text-indigo-300 hover:text-white flex items-center gap-1.5 transition">
+                                <span>Explore All</span>
+                                <i class="fas fa-arrow-right text-[10px]"></i>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5">
+                            <!-- Self Introduction -->
+                            <button class="topic-card glass-card glass-card-hover rounded-2xl p-4 text-left bg-gradient-to-br from-violet-700/35 to-purple-950/60 border border-violet-400/30 flex flex-col justify-between min-h-[124px]" data-subject="Self Introduction">
+                                <div class="w-10 h-10 rounded-xl bg-violet-500/30 flex items-center justify-center mb-3">
+                                    <i class="fas fa-user text-violet-200"></i>
+                                </div>
+                                <div class="flex items-end justify-between gap-2">
+                                    <div>
+                                        <h3 class="font-semibold text-sm text-white">Self Introduction</h3>
+                                        <p class="text-[11px] text-violet-200/80 mt-0.5">Tell us about yourself</p>
+                                    </div>
+                                    <span class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                                        <i class="fas fa-arrow-right text-[10px] text-white"></i>
+                                    </span>
+                                </div>
+                            </button>
+
+                            <!-- Generative AI -->
+                            <button class="topic-card glass-card glass-card-hover rounded-2xl p-4 text-left bg-gradient-to-br from-emerald-700/30 to-teal-950/60 border border-emerald-400/30 flex flex-col justify-between min-h-[124px]" data-subject="Generative AI">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/30 flex items-center justify-center mb-3">
+                                    <i class="fas fa-microchip text-emerald-200"></i>
+                                </div>
+                                <div class="flex items-end justify-between gap-2">
+                                    <div>
+                                        <h3 class="font-semibold text-sm text-white">Generative AI</h3>
+                                        <p class="text-[11px] text-emerald-200/80 mt-0.5">AI &amp; LLM concepts</p>
+                                    </div>
+                                    <span class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                                        <i class="fas fa-arrow-right text-[10px] text-white"></i>
+                                    </span>
+                                </div>
+                            </button>
+
+                            <!-- Python -->
+                            <button class="topic-card glass-card glass-card-hover rounded-2xl p-4 text-left bg-gradient-to-br from-blue-700/35 to-indigo-950/60 border border-blue-400/30 flex flex-col justify-between min-h-[124px]" data-subject="Python">
+                                <div class="w-10 h-10 rounded-xl bg-blue-500/30 flex items-center justify-center mb-3">
+                                    <i class="fab fa-python text-yellow-300 text-lg"></i>
+                                </div>
+                                <div class="flex items-end justify-between gap-2">
+                                    <div>
+                                        <h3 class="font-semibold text-sm text-white">Python</h3>
+                                        <p class="text-[11px] text-blue-200/80 mt-0.5">Code with confidence</p>
+                                    </div>
+                                    <span class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                                        <i class="fas fa-arrow-right text-[10px] text-white"></i>
+                                    </span>
+                                </div>
+                            </button>
+
+                            <!-- English -->
+                            <button class="topic-card glass-card glass-card-hover rounded-2xl p-4 text-left bg-gradient-to-br from-amber-700/30 to-orange-950/60 border border-amber-400/30 flex flex-col justify-between min-h-[124px]" data-subject="English">
+                                <div class="w-10 h-10 rounded-xl bg-amber-500/30 flex items-center justify-center mb-3">
+                                    <i class="fas fa-globe text-amber-200"></i>
+                                </div>
+                                <div class="flex items-end justify-between gap-2">
+                                    <div>
+                                        <h3 class="font-semibold text-sm text-white">English</h3>
+                                        <p class="text-[11px] text-amber-200/80 mt-0.5">Speak fluently</p>
+                                    </div>
+                                    <span class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                                        <i class="fas fa-arrow-right text-[10px] text-white"></i>
+                                    </span>
+                                </div>
+                            </button>
+
+                            <!-- HTML -->
+                            <button class="topic-card glass-card glass-card-hover rounded-2xl p-4 text-left bg-gradient-to-br from-cyan-700/30 to-slate-900/70 border border-cyan-400/30 flex flex-col justify-between min-h-[124px]" data-subject="HTML">
+                                <div class="w-10 h-10 rounded-xl bg-cyan-500/30 flex items-center justify-center mb-3">
+                                    <i class="fab fa-html5 text-orange-400 text-lg"></i>
+                                </div>
+                                <div class="flex items-end justify-between gap-2">
+                                    <div>
+                                        <h3 class="font-semibold text-sm text-white">HTML</h3>
+                                        <p class="text-[11px] text-cyan-200/80 mt-0.5">Build the web</p>
+                                    </div>
+                                    <span class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                                        <i class="fas fa-arrow-right text-[10px] text-white"></i>
+                                    </span>
+                                </div>
+                            </button>
+
+                            <!-- CSS -->
+                            <button class="topic-card glass-card glass-card-hover rounded-2xl p-4 text-left bg-gradient-to-br from-indigo-700/35 to-blue-950/60 border border-indigo-400/30 flex flex-col justify-between min-h-[124px]" data-subject="CSS">
+                                <div class="w-10 h-10 rounded-xl bg-indigo-500/30 flex items-center justify-center mb-3">
+                                    <i class="fab fa-css3-alt text-sky-300 text-lg"></i>
+                                </div>
+                                <div class="flex items-end justify-between gap-2">
+                                    <div>
+                                        <h3 class="font-semibold text-sm text-white">CSS</h3>
+                                        <p class="text-[11px] text-indigo-200/80 mt-0.5">Style with ease</p>
+                                    </div>
+                                    <span class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                                        <i class="fas fa-arrow-right text-[10px] text-white"></i>
+                                    </span>
+                                </div>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Bottom Row: Recent Activity + Motivational Card -->
+                    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                        <!-- Recent Activity -->
+                        <div class="lg:col-span-6 glass-card rounded-2xl p-5 border border-indigo-400/20">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                                        <i class="fas fa-history text-xs text-purple-300"></i>
+                                    </span>
+                                    <h3 class="font-space font-semibold text-base text-white">Recent Activity</h3>
+                                </div>
+                                <button id="viewAllActivityBtn" class="text-xs font-medium text-indigo-300 hover:text-white flex items-center gap-1 transition">
+                                    <span>View All</span>
+                                    <i class="fas fa-arrow-right text-[10px]"></i>
+                                </button>
+                            </div>
+
+                            <div id="recentActivityList" class="space-y-2.5 text-sm"></div>
+                        </div>
+
+                        <!-- Motivational Card -->
+                        <div class="lg:col-span-6 relative overflow-hidden glass-card rounded-2xl p-6 border border-purple-400/25 bg-gradient-to-r from-indigo-950/70 via-purple-900/45 to-violet-900/50 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4 relative z-10">
+                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400/20 to-orange-500/20 border border-amber-400/30 flex items-center justify-center shrink-0">
+                                    <i class="fas fa-award text-3xl text-amber-400"></i>
+                                </div>
+                                <div>
+                                    <h3 id="motivationTitle" class="font-space font-bold text-lg text-white">You're doing great!</h3>
+                                    <p id="motivationDesc" class="text-xs sm:text-sm text-slate-300 mt-1 max-w-sm">
+                                        Keep practicing regularly to boost your confidence and crack your next interview.
+                                    </p>
+                                    <button id="keepGoingBtn" class="mt-3.5 btn-primary-glow text-white px-5 py-2 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition">
+                                        <span>Keep Going</span>
+                                        <i class="fas fa-arrow-right text-[10px]"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Decorative ascending bar chart -->
+                            <div class="hidden sm:flex items-end gap-1.5 h-20 opacity-40 shrink-0">
+                                <div class="w-3 h-6 rounded-t bg-indigo-400"></div>
+                                <div class="w-3 h-10 rounded-t bg-purple-400"></div>
+                                <div class="w-3 h-14 rounded-t bg-fuchsia-400"></div>
+                                <div class="w-3 h-20 rounded-t bg-cyan-400"></div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- INTERVIEW SCREEN -->
+                <div id="interviewState" class="hidden max-w-4xl mx-auto pt-2">
+                    <div class="glass-card rounded-3xl p-6 lg:p-8 border border-indigo-400/25">
+
+                        <!-- Top Interview Bar -->
+                        <div class="flex flex-wrap justify-between items-center gap-4 mb-6 pb-4 border-b border-indigo-500/20">
+                            <div class="flex items-center gap-3">
+                                <button id="backHomeBtn" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-indigo-400/20 flex items-center justify-center text-indigo-200 hover:text-white transition" title="Back to Home">
+                                    <i class="fas fa-arrow-left text-sm"></i>
+                                </button>
+                                <span id="subjectBadge" class="bg-gradient-to-r from-violet-600 to-indigo-600 text-white px-4 py-1.5 rounded-full font-semibold text-sm shadow-lg shadow-violet-500/25">Python</span>
+                                <i id="subjectIcon" class="fab fa-python text-2xl text-yellow-400"></i>
+                            </div>
+                            <span class="px-4 py-1.5 rounded-full bg-white/5 border border-indigo-400/20 text-indigo-200 text-sm font-medium">
+                                Question <span id="questionNum" class="text-white font-bold text-base">1</span>/5
+                            </span>
+                        </div>
+
+                        <!-- Interviewer Avatar -->
+                        <div class="flex flex-col items-center mb-6">
+                            <div id="avatarRing" class="w-40 h-40 lg:w-48 lg:h-48 rounded-full p-1 bg-gradient-to-tr from-violet-500 via-indigo-500 to-cyan-400 shadow-2xl shadow-violet-500/30 mb-3 transition-all">
+                                <div class="w-full h-full rounded-full overflow-hidden bg-slate-950">
+                                    <img src="https://www.whiteroomstudio.com.sg/wordpress/wp-content/uploads/2021/10/professional-headshot-photography-linkedin-singapore-5.jpeg" alt="Natalie" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                            <p class="text-white text-lg font-space font-semibold">Natalie</p>
+                            <p class="text-xs text-indigo-300">AI Technical Interviewer</p>
+                        </div>
+
+                        <!-- Speaking Bubble -->
+                        <div class="max-w-xl mx-auto mb-6">
+                            <div id="speakingBubble" class="hidden flex justify-center items-center gap-3 p-4 bg-indigo-950/60 rounded-2xl border border-indigo-400/30">
+                                <div class="flex gap-1.5">
+                                    <div class="w-2.5 h-2.5 bg-violet-400 rounded-full animate-bounce" style="animation-delay: 0s;"></div>
+                                    <div class="w-2.5 h-2.5 bg-indigo-400 rounded-full animate-bounce" style="animation-delay: 0.2s;"></div>
+                                    <div class="w-2.5 h-2.5 bg-cyan-400 rounded-full animate-bounce" style="animation-delay: 0.4s;"></div>
+                                </div>
+                                <span class="text-indigo-100 ml-1 text-sm font-medium">Natalie is speaking...</span>
+                            </div>
+                        </div>
+
+                        <!-- Recording Controls -->
+                        <div class="flex flex-col items-center gap-4 mb-6">
+                            <button id="startInterviewBtn" class="btn-primary-glow text-white px-8 py-3 rounded-full font-semibold text-base transition-all duration-300">
+                                Start Interview
+                            </button>
+
+                            <button id="recordBtn" disabled class="hidden w-20 h-20 rounded-full bg-white/10 text-gray-200 flex items-center justify-center transition-all duration-300 border-2 border-indigo-400/40 hover:border-indigo-300">
+                                <i id="micIcon" class="fas fa-microphone text-2xl"></i>
+                                <i id="stopIcon" class="fas fa-stop text-2xl hidden"></i>
+                            </button>
+                            <p id="recordingStatus" class="text-indigo-200/80 text-sm">Click Start Interview to begin</p>
+
+                            <button id="submitBtn" disabled class="hidden btn-primary-glow text-white px-8 py-3 rounded-full font-semibold text-base transition-all duration-300">
+                                Submit Answer
+                            </button>
+                        </div>
+
+                        <!-- End Interview Button -->
+                        <div class="text-center">
+                            <button id="endInterviewBtn" disabled class="border border-indigo-400/30 text-slate-300 px-6 py-2 rounded-full transition-all duration-200 hover:border-red-400/60 hover:text-red-300 font-medium text-xs sm:text-sm">
+                                End Interview
+                            </button>
+                        </div>
+
+                        <!-- Feedback Section -->
+                        <div id="feedbackSection" class="hidden mt-8 pt-6 border-t border-indigo-500/20">
+                            <div id="getFeedbackArea" class="text-center mb-6">
+                                <p class="text-indigo-200 mb-4 text-base font-medium">Interview completed!</p>
+                                <button id="getFeedbackBtn" class="btn-primary-glow text-white px-8 py-3 rounded-full font-semibold text-base transition-all">
+                                    Get Feedback
+                                </button>
+                            </div>
+
+                            <div id="feedbackContent" class="hidden max-w-xl mx-auto">
+                                <div class="flex flex-col sm:flex-row justify-between items-center gap-6 mb-6">
+                                    <div>
+                                        <p class="text-indigo-300 text-xs mb-1 uppercase tracking-wider">Detailed Feedback</p>
+                                        <h3 id="feedbackSubject" class="font-space text-2xl font-bold hero-gradient-text">Subject</h3>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="relative w-24 h-24">
+                                            <svg class="w-24 h-24 transform -rotate-90">
+                                                <circle cx="48" cy="48" r="40" stroke="rgba(129, 140, 248, 0.2)" stroke-width="6" fill="none" />
+                                                <circle id="scoreCircle" cx="48" cy="48" r="40" stroke="url(#scoreGradient)" stroke-width="6" fill="none" stroke-dasharray="251.2" stroke-dashoffset="251.2" stroke-linecap="round" class="transition-all duration-1000" />
+                                                <defs>
+                                                    <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                        <stop offset="0%" stop-color="#a855f7" />
+                                                        <stop offset="100%" stop-color="#38bdf8" />
+                                                    </linearGradient>
+                                                </defs>
+                                            </svg>
+                                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                                <span id="scoreValue" class="text-2xl font-bold text-white">0</span>
+                                                <span class="text-xs text-indigo-300">/5</span>
+                                            </div>
+                                        </div>
+                                        <p class="text-xs text-indigo-300 mt-1">Score</p>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-4">
+                                    <div class="bg-white/5 rounded-2xl p-5 border border-indigo-400/20">
+                                        <h4 class="text-base font-bold mb-2 flex items-center gap-2 text-white">
+                                            <i class="fas fa-star text-amber-400"></i>
+                                            Feedback
+                                        </h4>
+                                        <p id="feedbackText" class="text-slate-200 leading-relaxed text-sm"></p>
+                                    </div>
+                                    <div class="bg-white/5 rounded-2xl p-5 border border-indigo-400/20">
+                                        <h4 class="text-base font-bold mb-2 flex items-center gap-2 text-white">
+                                            <i class="fas fa-chart-line text-cyan-400"></i>
+                                            Areas of Improvement
+                                        </h4>
+                                        <p id="improvementText" class="text-slate-200 leading-relaxed text-sm"></p>
+                                    </div>
+                                </div>
+
+                                <div class="text-center mt-8">
+                                    <button id="newInterviewBtn" class="btn-primary-glow text-white px-8 py-3 rounded-full font-semibold text-sm sm:text-base transition-all">
+                                        Back to Dashboard
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
         </main>
+    </div>
+
+    <!-- PROGRESS / HISTORY MODAL -->
+    <div id="progressModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col border border-indigo-400/30 p-6">
+            <div class="flex items-center justify-between pb-4 border-b border-indigo-500/20">
+                <div>
+                    <h3 class="font-space font-bold text-xl text-white">Interview Progress &amp; History</h3>
+                    <p class="text-xs text-indigo-300">Saved locally from your completed practice sessions</p>
+                </div>
+                <button id="closeProgressBtn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+                    <i class="fas fa-times text-xs"></i>
+                </button>
+            </div>
+            <div id="progressModalBody" class="flex-1 overflow-y-auto py-4 space-y-3"></div>
+            <div class="pt-3 border-t border-indigo-500/20 flex justify-between items-center">
+                <button id="clearHistoryBtn" class="text-xs text-red-300 hover:text-red-200 transition">Clear History</button>
+                <button id="closeProgressFooterBtn" class="btn-primary-glow px-5 py-2 rounded-full text-xs font-semibold text-white">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-md w-full border border-indigo-400/30 p-6 space-y-5">
+            <div class="flex items-center justify-between pb-3 border-b border-indigo-500/20">
+                <h3 class="font-space font-bold text-lg text-white">Settings</h3>
+                <button id="closeSettingsBtn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+                    <i class="fas fa-times text-xs"></i>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs text-indigo-200 mb-1.5">Display Name</label>
+                    <input id="settingsNameInput" type="text" class="w-full rounded-xl bg-white/5 border border-indigo-400/30 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-violet-400" placeholder="Your name">
+                </div>
+                <div>
+                    <label class="block text-xs text-indigo-200 mb-1.5">Tagline</label>
+                    <input id="settingsTaglineInput" type="text" class="w-full rounded-xl bg-white/5 border border-indigo-400/30 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-violet-400" placeholder="Ready to learn 🚀">
+                </div>
+            </div>
+            <div class="flex justify-end gap-2.5 pt-2">
+                <button id="cancelSettingsBtn" class="px-4 py-2 rounded-full text-xs font-medium text-slate-300 hover:text-white">Cancel</button>
+                <button id="saveSettingsBtn" class="btn-primary-glow px-5 py-2 rounded-full text-xs font-semibold text-white">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HELP & SUPPORT MODAL -->
+    <div id="helpModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-lg w-full border border-indigo-400/30 p-6 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-indigo-500/20">
+                <h3 class="font-space font-bold text-lg text-white">Help &amp; Support</h3>
+                <button id="closeHelpBtn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+                    <i class="fas fa-times text-xs"></i>
+                </button>
+            </div>
+            <div class="space-y-3 text-sm text-slate-300 leading-relaxed">
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-indigo-400/15">
+                    <p class="font-semibold text-white mb-1"><i class="fas fa-microphone text-violet-400 mr-2"></i>1. Allow Microphone Access</p>
+                    <p class="text-xs text-slate-300">When starting an interview, grant browser microphone permission so Natalie can hear and transcribe your spoken answers.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-indigo-400/15">
+                    <p class="font-semibold text-white mb-1"><i class="fas fa-comments text-cyan-400 mr-2"></i>2. 5 Adaptive Questions</p>
+                    <p class="text-xs text-slate-300">After each spoken answer, Natalie adapts the next question based on what you actually said, up to 5 questions total.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-indigo-400/15">
+                    <p class="font-semibold text-white mb-1"><i class="fas fa-chart-pie text-emerald-400 mr-2"></i>3. Instant Feedback &amp; Tracking</p>
+                    <p class="text-xs text-slate-300">Once complete (or if you click End Interview), click Get Feedback to receive a 1–5 score, strengths, and areas to improve—saved to your dashboard automatically.</p>
+                </div>
+            </div>
+            <div class="flex justify-end pt-2">
+                <button id="closeHelpFooterBtn" class="btn-primary-glow px-5 py-2 rounded-full text-xs font-semibold text-white">Got it</button>
+            </div>
+        </div>
     </div>
 
     <script src="index.js"></script>
