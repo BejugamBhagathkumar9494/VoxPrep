@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/start-interview",
+      "destination": "https://voxprep-q6iy.onrender.com/start-interview"
+    },
+    {
+      "source": "/submit-answer",
+      "destination": "https://voxprep-q6iy.onrender.com/submit-answer"
+    },
+    {
+      "source": "/get-feedback",
+      "destination": "https://voxprep-q6iy.onrender.com/get-feedback"
+    }
+  ]
+}

@@ -293,7 +293,8 @@ function stopRecording() {
 
 // ========== API FUNCTIONS ==========
 
-const API_BASE_URL = "https://voxprep-q6iy.onrender.com";
+const isLocal = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost";
+const API_BASE_URL = isLocal ? "http://127.0.0.1:5000" : "";
 const startInterviewApiUrl = `${API_BASE_URL}/start-interview`;
 
 
